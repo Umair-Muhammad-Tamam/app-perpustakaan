@@ -1,19 +1,11 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Buku</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; max-width: 600px; }
-        label { display: block; margin-top: 14px; font-weight: bold; }
-        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-        .error { color: #dc2626; font-size: 13px; margin-top: 4px; }
-        button { margin-top: 20px; padding: 10px 20px; background: #2563eb; color: white; border: none; cursor: pointer; }
-    </style>
-</head>
-<body>
+@section('title', 'Tambah Buku')
+
+@section('content')
     <h1>Tambah Buku</h1>
+
+    <p><a href="{{ route('books.index') }}">← Kembali ke Daftar Buku</a></p>
 
     <form action="{{ route('books.store') }}" method="POST">
         @csrf
@@ -53,9 +45,6 @@
         </select>
         @error('category_id') <div class="error">{{ $message }}</div> @enderror
 
-        <button type="submit">Simpan Buku</button>
+        <button type="submit" class="btn">Simpan Buku</button>
     </form>
-
-    <p><a href="{{ route('books.index') }}">Kembali ke Daftar Buku</a></p>
-</body>
-</html>
+@endsection
