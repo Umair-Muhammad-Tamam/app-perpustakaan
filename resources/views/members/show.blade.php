@@ -33,5 +33,42 @@
         </tr>
     </table>
 
+    <h2>Riwayat Peminjaman</h2>
+
+    @forelse ($member->loans as $loan)
+        <h3>Peminjaman #{{ $loan->id }}</h3>
+
+        <p>
+            Petugas: {{ $loan->user->name ?? '-' }}
+        </p>
+
+        <p>
+            Tanggal Pinjam: {{ $loan->tanggal_pinjam }}
+        </p>
+
+        <p>
+            Tanggal Kembali: {{ $loan->tanggal_kembali }}
+        </p>
+
+        <p>
+            Status: {{ ucfirst($loan->status) }}
+        </p>
+
+        <table>
+            <tr>
+                <th>Judul Buku</th>
+            </tr>
+
+            @foreach ($loan->loanItems as $item)
+                <tr>
+                    <td>{{ $item->book->judul }}</td>
+                </tr>
+            @endforeach
+        </table>
+
+    @empty
+        <p>Anggota ini belum memiliki riwayat peminjaman.</p>
+    @endforelse
+
     <p><a href="{{ route('members.index') }}">Kembali ke Daftar Anggota</a></p>
 @endsection

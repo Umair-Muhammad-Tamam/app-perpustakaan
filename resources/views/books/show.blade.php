@@ -32,8 +32,8 @@
             <td>{{ $book->stok }}</td>
         </tr>
         <tr>
-            <td>ID Kategori</td>
-            <td>{{ $book->category_id }}</td>
+            <td>Kategori</td>
+            <td>{{ $book->category->nama_kategori }}</td>
         </tr>
     </table>
 
