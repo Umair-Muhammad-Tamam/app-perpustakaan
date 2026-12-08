@@ -25,18 +25,8 @@
         </div>
 
         <div>
-            <label>Petugas</label>
-            <select name="user_id" required>
-                <option value="">-- Pilih Petugas --</option>
-                @foreach ($users as $user)
-                    <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
-                        {{ $user->name }}
-                    </option>
-                @endforeach
-            </select>
-            @error('user_id')
-                <p>{{ $message }}</p>
-            @enderror
+            <label>Petugas Pencatat</label>
+            <p>{{ auth()->user()->name }} (otomatis dari akun yang login).</p>
         </div>
 
         <div>
