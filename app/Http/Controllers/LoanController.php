@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
 use App\Models\Loan;
 use App\Models\Member;
@@ -124,4 +126,34 @@ class LoanController extends Controller
         return redirect()->route('loans.index')
             ->with('success', 'Buku berhasil dikembalikan.');
     }
+
+
+    public function report(Request $request)
+    {
+        $body = [
+            'data' => [],
+            'meta' => null,
+        ];
+
+        try {
+            $response = Http::get(
+                config('services.internal_api.base_url') . '/api/loans',
+                [
+                    'page' => $request->query('page', 1),
+                ]
+            );
+
+            if ($response->successful()) {
+                $body = $response->json();
+            }
+        } catch (ConnectionException $e) {
+            // Gunakan data kosong jika API tidak dapat dihubungi.
+        }
+
+        return view('loans.report', [
+            'loans' => $body['data'] ?? [],
+            'meta' => $body['meta'] ?? null,
+        ]);
+    }
+
 }

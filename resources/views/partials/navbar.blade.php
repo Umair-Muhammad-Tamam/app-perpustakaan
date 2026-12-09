@@ -5,6 +5,13 @@
     @auth
         <ul>
             <li>
+                <a href="{{ route('dashboard') }}"
+                   class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
                 <a href="{{ route('books.index') }}"
                    class="{{ request()->routeIs('books.*') ? 'active' : '' }}">
                     Buku
@@ -29,17 +36,25 @@
 
             <li>
                 <a href="{{ route('loans.index') }}"
-                   class="{{ request()->routeIs('loans.*') ? 'active' : '' }}">
+                   class="{{ request()->routeIs('loans.index') || request()->routeIs('loans.create') || request()->routeIs('loans.show') || request()->routeIs('loans.edit') ? 'active' : '' }}">
                     Peminjaman
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('loans.report') }}"
+                   class="{{ request()->routeIs('loans.report') ? 'active' : '' }}">
+                    Laporan
                 </a>
             </li>
         </ul>
 
         <div class="navbar-user">
             <a href="{{ route('profile.show') }}"
-                class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                    Profil
+               class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                Profil
             </a>
+
             <span>{{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})</span>
 
             <form action="{{ route('logout') }}" method="POST" class="inline">

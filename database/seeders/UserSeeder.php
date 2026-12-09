@@ -10,31 +10,37 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@pens.ac.id'],
+        $users = [
             [
-                'name' => 'Admin Perpustakaan',
-                'password' => Hash::make('password'),
+                'email' => 'admin@pens.ac.id',
+                'name' => 'Bambang Sutrisno',
                 'role' => 'admin',
-            ]
-        );
-
-        User::updateOrCreate(
-            ['email' => 'petugas1@pens.ac.id'],
+            ],
             [
-                'name' => 'Petugas Satu',
-                'password' => Hash::make('password'),
+                'email' => 'petugas1@pens.ac.id',
+                'name' => 'Siti Rahmawati',
                 'role' => 'petugas',
-            ]
-        );
-
-        User::updateOrCreate(
-            ['email' => 'petugas2@pens.ac.id'],
+            ],
             [
-                'name' => 'Petugas Dua',
-                'password' => Hash::make('password'),
+                'email' => 'petugas2@pens.ac.id',
+                'name' => 'Ahmad Fauzi',
                 'role' => 'petugas',
-            ]
-        );
+            ],
+        ];
+
+        foreach ($users as $data) {
+            $user = User::firstOrNew([
+                'email' => $data['email'],
+            ]);
+
+            $user->name = $data['name'];
+            $user->role = $data['role'];
+
+            if (!$user->exists) {
+                $user->password = Hash::make('password');
+            }
+
+            $user->save();
+        }
     }
 }
